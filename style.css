@@ -1,0 +1,113 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e0acb4, #aea49e);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.644);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 10;
+    max-width: 400px;
+    width: 90%;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #d63384;
+    margin-bottom: 0;
+}
+
+.subtitle {
+    font-weight: 300;
+    color: #555;
+    margin-top: 5px;
+}
+
+.message-box {
+    margin: 0;
+    min-height: auto;
+}
+
+.hidden {
+    display : none !important;
+}
+#text-reveal {
+    margin-bottom: 10px;    /* Un petit espace seulement avant le bouton */
+}
+.button-group {
+    display: flex;
+    flex-direction: column; /* Garde le bouton de départ seul */
+    align-items: center;
+    gap: 10px;
+}
+
+.hidden-text {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+    color: #444;
+    line-height: 1.6;
+}
+
+.hidden-text.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+button {
+    background: #d63384;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+    box-shadow: 0 4px 15px rgba(214, 51, 132, 0.3);
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #bc2a71;
+}
+
+/* Animation des coeurs */
+.heart {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+.photo-gallery {
+    display: flex;          /* Aligne les éléments horizontalement */
+    justify-content: center; /* Centre les photos */
+    gap: 10px;              /* Espace entre les deux photos */
+    margin-top: 15px;       /* Espace léger au-dessus des photos */
+}
+
+.photo img {
+    width: 100%;            /* L'image s'adapte à sa div */
+    max-width: 150px;       /* Limite la largeur pour ne pas être trop grande */
+    height: 150px;          /* Hauteur fixe pour l'harmonie */
+    object-fit: cover;      /* Évite de déformer l'image */
+    border-radius: 10px;
+}
